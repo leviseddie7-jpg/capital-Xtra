@@ -1,0 +1,244 @@
+export default function CapitalXtraHomepage() { const categories = [ { title: "Hoodies", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1200&auto=format&fit=crop", }, { title: "T-Shirts", image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=1200&auto=format&fit=crop", }, { title: "Sweatshirts", image: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200&auto=format&fit=crop", }, { title: "Accessories", image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=1200&auto=format&fit=crop", }, ];
+
+const featured = [ { name: "Midnight Purple Hoodie", price: "KSH 2,800", image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=1200&auto=format&fit=crop", }, { name: "Beyond The Scene Tee", price: "KSH 1,650", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1200&auto=format&fit=crop", }, { name: "ARMY Sweatshirt", price: "KSH 2,500", image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=1200&auto=format&fit=crop", }, ];
+
+return ( <div className="bg-[#0D0D0D] text-[#F5F5F5] min-h-screen font-sans overflow-x-hidden"> {/* TOP BAR */} <div className="border-b border-white/10 text-sm px-6 py-3 flex justify-between items-center text-[#C4B5FD]"> <div className="flex gap-4"> <span>Instagram</span> <span>TikTok</span> <span>X</span> </div>
+
+<div className="tracking-[0.3em] uppercase text-xs">
+      Wear The Vibe. Live The X-Tra Life.
+    </div>
+
+    <div className="text-[#EC4899] font-semibold hidden md:block">
+      ARMY MADE. ARMY POWERED.
+    </div>
+  </div>
+
+  {/* NAVBAR */}
+  <nav className="px-6 lg:px-16 py-6 flex items-center justify-between border-b border-white/10 backdrop-blur-md sticky top-0 bg-[#0D0D0D]/80 z-50">
+    <div>
+      <h1 className="text-3xl font-black tracking-tight">
+        <span className="text-[#6D28D9]">CAPITAL</span>{" "}
+        <span className="text-[#EC4899]">X-TRA</span>
+      </h1>
+      <p className="text-xs tracking-[0.4em] text-gray-400 uppercase">
+        One Stop Shop
+      </p>
+    </div>
+
+    <div className="hidden md:flex gap-10 text-sm uppercase tracking-widest text-gray-300">
+      <a href="#" className="hover:text-[#EC4899] transition">
+        Home
+      </a>
+      <a href="#" className="hover:text-[#EC4899] transition">
+        Shop
+      </a>
+      <a href="#" className="hover:text-[#EC4899] transition">
+        New In
+      </a>
+      <a href="#" className="hover:text-[#EC4899] transition">
+        Collections
+      </a>
+      <a href="#" className="hover:text-[#EC4899] transition">
+        Contact
+      </a>
+    </div>
+
+    <div className="flex gap-4 text-xl">
+      <button>🔍</button>
+      <button>🛒</button>
+    </div>
+  </nav>
+
+  {/* HERO SECTION */}
+  <section className="relative grid lg:grid-cols-2 items-center min-h-[85vh] px-6 lg:px-16 overflow-hidden">
+    <div className="absolute inset-0 bg-gradient-to-r from-[#0D0D0D] via-[#0D0D0D]/90 to-[#6D28D9]/40"></div>
+
+    <div className="relative z-10 max-w-xl py-16">
+      <p className="uppercase tracking-[0.3em] text-[#C4B5FD] mb-4 text-sm">
+        BTS Style. You.
+      </p>
+
+      <h2 className="text-6xl lg:text-8xl font-black leading-none mb-6">
+        WEAR <br />
+        THE <span className="text-[#EC4899]">VIBE.</span>
+      </h2>
+
+      <p className="text-gray-300 text-lg leading-relaxed mb-10 max-w-lg">
+        Premium BTS-inspired merch designed for fans who live the
+        aesthetic, the music, and the energy.
+      </p>
+
+      <div className="flex gap-4 flex-wrap">
+        <button className="bg-[#EC4899] hover:bg-[#db2777] transition px-8 py-4 rounded-full font-semibold tracking-wide shadow-[0_0_30px_rgba(236,72,153,0.4)]">
+          SHOP NOW
+        </button>
+
+        <button className="border border-[#6D28D9] hover:bg-[#6D28D9]/20 transition px-8 py-4 rounded-full font-semibold tracking-wide">
+          VIEW COLLECTION
+        </button>
+      </div>
+    </div>
+
+    <div className="relative z-10 flex justify-center items-center py-16">
+      <div className="absolute w-[500px] h-[500px] rounded-full bg-[#6D28D9]/30 blur-3xl"></div>
+
+      <img
+        src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?q=80&w=1400&auto=format&fit=crop"
+        alt="fashion"
+        className="relative z-10 rounded-3xl object-cover h-[650px] w-full max-w-[500px] border border-white/10 shadow-2xl"
+      />
+    </div>
+  </section>
+
+  {/* CATEGORIES */}
+  <section className="px-6 lg:px-16 py-20">
+    <div className="flex justify-between items-center mb-10">
+      <h3 className="text-4xl font-bold">SHOP BY CATEGORY</h3>
+      <button className="text-[#EC4899] tracking-widest uppercase text-sm">
+        View All →
+      </button>
+    </div>
+
+    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {categories.map((cat) => (
+        <div
+          key={cat.title}
+          className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#111111] hover:border-[#6D28D9] transition duration-500"
+        >
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent z-10"></div>
+
+          <img
+            src={cat.image}
+            alt={cat.title}
+            className="h-[380px] w-full object-cover group-hover:scale-110 transition duration-700"
+          />
+
+          <div className="absolute bottom-6 left-6 z-20">
+            <h4 className="text-2xl font-bold mb-2">{cat.title}</h4>
+            <button className="text-[#EC4899] uppercase tracking-wider text-sm">
+              Explore Now →
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {/* FEATURED PRODUCTS */}
+  <section className="px-6 lg:px-16 py-20 bg-[#111111] border-y border-white/5">
+    <div className="flex justify-between items-center mb-10">
+      <h3 className="text-4xl font-bold">FEATURED PRODUCTS</h3>
+      <button className="text-[#EC4899] tracking-widest uppercase text-sm">
+        Shop More →
+      </button>
+    </div>
+
+    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {featured.map((item) => (
+        <div
+          key={item.name}
+          className="bg-[#0D0D0D] rounded-3xl overflow-hidden border border-white/10 hover:border-[#EC4899] transition duration-500 group"
+        >
+          <div className="overflow-hidden">
+            <img
+              src={item.image}
+              alt={item.name}
+              className="h-[420px] w-full object-cover group-hover:scale-105 transition duration-700"
+            />
+          </div>
+
+          <div className="p-6">
+            <h4 className="text-2xl font-semibold mb-2">{item.name}</h4>
+            <p className="text-[#C4B5FD] mb-6">{item.price}</p>
+
+            <button className="w-full bg-[#6D28D9] hover:bg-[#7c3aed] transition py-4 rounded-2xl font-semibold tracking-wide">
+              REQUEST ORDER
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {/* LIFESTYLE SECTION */}
+  <section className="grid lg:grid-cols-2 gap-10 px-6 lg:px-16 py-24 items-center">
+    <div>
+      <p className="text-[#EC4899] uppercase tracking-[0.3em] mb-4">
+        More Than Merch
+      </p>
+
+      <h3 className="text-5xl lg:text-7xl font-black leading-tight mb-8">
+        IT’S A <span className="text-[#EC4899]">LIFESTYLE.</span>
+      </h3>
+
+      <p className="text-gray-300 text-lg leading-relaxed mb-8 max-w-xl">
+        Capital X-Tra is built for fans who express themselves through
+        fashion, music, visuals, and energy.
+      </p>
+
+      <button className="bg-[#EC4899] hover:bg-[#db2777] transition px-8 py-4 rounded-full font-semibold shadow-[0_0_25px_rgba(236,72,153,0.4)]">
+        OUR STORY
+      </button>
+    </div>
+
+    <div className="relative">
+      <div className="absolute inset-0 bg-[#6D28D9]/20 blur-3xl rounded-full"></div>
+
+      <img
+        src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1400&auto=format&fit=crop"
+        alt="fashion"
+        className="rounded-3xl relative z-10 border border-white/10"
+      />
+    </div>
+  </section>
+
+  {/* FOOTER */}
+  <footer className="border-t border-white/10 px-6 lg:px-16 py-16 bg-black">
+    <div className="grid md:grid-cols-3 gap-10">
+      <div>
+        <h4 className="text-3xl font-black mb-4">
+          <span className="text-[#6D28D9]">CAPITAL</span>{" "}
+          <span className="text-[#EC4899]">X-TRA</span>
+        </h4>
+
+        <p className="text-gray-400 leading-relaxed max-w-sm">
+          Premium BTS-inspired fashion and accessories built for fans who
+          wear the vibe boldly.
+        </p>
+      </div>
+
+      <div>
+        <h5 className="font-bold text-xl mb-4">Quick Links</h5>
+        <div className="space-y-3 text-gray-400">
+          <p>Shop</p>
+          <p>Collections</p>
+          <p>About Us</p>
+          <p>Contact</p>
+        </div>
+      </div>
+
+      <div>
+        <h5 className="font-bold text-xl mb-4">Join The X-Tra Fam</h5>
+
+        <div className="flex gap-3">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            className="bg-[#111111] border border-white/10 rounded-xl px-4 py-3 w-full outline-none focus:border-[#EC4899]"
+          />
+
+          <button className="bg-[#EC4899] px-6 rounded-xl font-semibold hover:bg-[#db2777] transition">
+            Join
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div className="border-t border-white/10 mt-12 pt-8 text-gray-500 text-sm flex flex-col md:flex-row justify-between gap-4">
+      <p>© 2026 Capital X-Tra One Stop Shop</p>
+      <p>Built for the vibe ✦</p>
+    </div>
+  </footer>
+</div>
+
+); }
